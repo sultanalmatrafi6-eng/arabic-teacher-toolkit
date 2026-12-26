@@ -5,303 +5,245 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>أدوات المعلم العربي</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  margin: 0;
-  padding: 20px;
-  text-align: center;
-  color: #172b45;
-}
-
-header {
-  background: #17365d;
-  color: white;
-  padding: 30px 15px;
-  border-radius: 18px;
-}
-
-header h1 { font-size: 30px; }
-
-.container {
-  max-width: 700px;
-  margin: 25px auto;
-}
-
-.card {
-  background: white;
-  padding: 25px;
-  margin: 18px 0;
-  border-radius: 15px;
-  box-shadow: 0 3px 12px #ddd;
-}
-
-button {
-  background: #176b55;
-  color: white;
-  border: none;
-  padding: 13px 25px;
-  border-radius: 9px;
-  font-size: 17px;
-  cursor: pointer;
-  margin: 8px;
-}
-
-button:hover { background: #10513f; }
-
-input, textarea, select {
-  width: 100%;
-  padding: 13px;
-  margin: 10px 0;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 16px;
-  text-align: right;
-}
-
-textarea { min-height: 100px; }
-
-#workspace {
-  display: none;
-  background: white;
-  padding: 25px;
-  margin: 25px auto;
-  border-radius: 15px;
-  max-width: 700px;
-}
-
-#result {
-  background: #f1f5f9;
-  padding: 18px;
-  border-radius: 10px;
-  white-space: pre-wrap;
-  text-align: right;
-  line-height: 1.9;
-  margin-top: 20px;
-}
-
-.hidden { display: none; }
-
-footer {
-  padding: 25px;
-  color: #666;
-}
+:root{--navy:#173b60;--blue:#24577f;--green:#176b55;--bg:#f1f5f9;--ink:#172b45;--muted:#64748b;--line:#dbe3ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.7}
+header{background:linear-gradient(135deg,var(--navy),#24577f);color:white;text-align:center;padding:30px 16px 35px;border-radius:0 0 28px 28px}
+header h1{margin:0 0 8px;font-size:clamp(25px,5vw,36px)}
+header p{margin:0;color:#e5eef7}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 12px;max-width:1100px;margin:auto}
+nav button{white-space:nowrap;background:white;color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:12px 17px;font-size:15px}
+nav button.active{background:var(--navy);color:white}
+main{max-width:1000px;margin:8px auto 35px;padding:0 14px}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin:14px 0;box-shadow:0 5px 18px #172b450c}
+h2{margin:0 0 8px;font-size:24px}
+.sub{color:var(--muted);margin:0 0 18px}
+label{display:block;font-weight:bold;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.btn{border:0;border-radius:10px;padding:12px 18px;background:var(--green);color:white;font:inherit;cursor:pointer;margin:7px 4px 0 0}
+.btn.secondary{background:#e8eef4;color:var(--ink);border:1px solid var(--line)}
+.btn.blue{background:var(--blue)}
+.hidden{display:none!important}
+.result{background:#f3f6fa;border:1px solid var(--line);border-radius:12px;padding:17px;margin-top:16px;white-space:pre-wrap}
+.question{border:1px solid var(--line);padding:13px;border-radius:12px;margin:10px 0}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media print{body{background:white;color:black}header,nav,.no-print,footer{display:none!important}main{max-width:none;margin:0;padding:0}.panel{box-shadow:none;border:0;padding:0;margin:0}.result{background:white;border:0;padding:0}}
 </style>
 </head>
-
 <body>
-
 <header>
 <h1>📚 أدوات المعلم العربي</h1>
-<p>منصة ذكية لمعلمي اللغة العربية</p>
+<p>منصة تعليمية مساعدة لمعلمي اللغة العربية</p>
 </header>
+<nav class="no-print">
+<button class="active" data-tab="home">الرئيسية</button>
+<button data-tab="lesson">إعداد الدروس</button>
+<button data-tab="exam">الاختبارات</button>
+<button data-tab="plan">الخطة العلاجية</button>
+<button data-tab="forms">Google Forms</button>
+</nav>
+<main>
+<section id="home" class="panel">
+<h2>مرحبًا بك في منصتك</h2>
+<p class="sub">أنشئ تحضيرًا تعليميًا واختبارات قابلة للطباعة، وجهّز محتوى الاختبار لنقله إلى Google Forms.</p>
+<div class="grid">
+<button class="btn" onclick="showTab('lesson')">📝 إعداد درس</button>
+<button class="btn" onclick="showTab('exam')">🎯 إنشاء اختبار</button>
+<button class="btn" onclick="showTab('plan')">📊 خطة علاجية</button>
+<button class="btn" onclick="showTab('forms')">🧾 Google Forms</button>
+</div>
+<div class="result">يتم حفظ آخر اختبار ورابط الربط في متصفح جهازك.</div>
+</section>
 
-<div class="container" id="home">
-
-<div class="card">
+<section id="lesson" class="panel hidden">
 <h2>📝 إعداد الدروس</h2>
-<p>أدوات مساعدة في تخطيط الدروس التعليمية.</p>
-<button onclick="openTool('lesson')">ابدأ</button>
+<p class="sub">أدخل بيانات الدرس لإنشاء نموذج تحضير قابل للطباعة أو الحفظ PDF.</p>
+<div class="grid">
+<div><label>الصف الدراسي</label><input id="lclass" placeholder="ثالث متوسط"></div>
+<div><label>الفصل الدراسي</label><input id="lterm" placeholder="الفصل الدراسي الأول"></div>
+<div><label>اسم الدرس</label><input id="ltitle" placeholder="صيغ المبالغة"></div>
+<div><label>المادة</label><input id="lsubject" value="لغتي"></div>
 </div>
+<label>الأهداف التعليمية</label>
+<textarea id="lgoals" placeholder="أن يعرّف الطالب..."></textarea>
+<label>الاستراتيجيات والأنشطة</label>
+<textarea id="lactivities" placeholder="التعلم التعاوني والمناقشة والتطبيق..."></textarea>
+<label>التقويم والواجب</label>
+<textarea id="lassess" placeholder="أسئلة ختامية وواجب منزلي..."></textarea>
+<button class="btn" onclick="makeLesson()">إنشاء التحضير</button>
+<button class="btn secondary" onclick="printResult('lessonResult')">طباعة / حفظ PDF</button>
+<div id="lessonResult" class="result hidden"></div>
+</section>
 
-<div class="card">
-<h2>🎯 الاختبارات التفاعلية</h2>
-<p>إعداد أسئلة واختبارات متنوعة.</p>
-<button onclick="openTool('quiz')">ابدأ</button>
+<section id="exam" class="panel hidden">
+<h2>🎯 إنشاء الاختبارات</h2>
+<p class="sub">أضف الأسئلة والخيارات والإجابة الصحيحة، ثم أنشئ اختبارك.</p>
+<div class="grid">
+<div><label>الصف الدراسي</label><input id="eclass" placeholder="ثالث متوسط"></div>
+<div><label>اسم الدرس أو الموضوع</label><input id="etopic" placeholder="صيغ المبالغة"></div>
+<div><label>عدد الدرجات</label><input id="emark" type="number" min="1" value="10"></div>
 </div>
+<div id="questions"></div>
+<button class="btn secondary" onclick="addQuestion()">＋ إضافة سؤال</button>
+<button class="btn" onclick="makeExam()">إنشاء الاختبار</button>
+<button class="btn secondary" onclick="printResult('examResult')">طباعة / حفظ PDF</button>
+<button class="btn blue" onclick="prepareForms()">تجهيز Google Forms</button>
+<div id="examResult" class="result hidden"></div>
+</section>
 
-<div class="card">
-<h2>📊 الخطط العلاجية والإثرائية</h2>
-<p>إعداد خطط تناسب مستويات الطلاب.</p>
-<button onclick="openTool('plan')">ابدأ</button>
-</div>
+<section id="plan" class="panel hidden">
+<h2>📊 الخطة العلاجية</h2>
+<label>الصف والمادة</label>
+<input id="pclass" placeholder="ثالث متوسط - لغتي">
+<label>المهارة المستهدفة</label>
+<input id="pskill" placeholder="استخراج صيغ المبالغة وتمييزها">
+<label>جوانب الضعف</label>
+<textarea id="pweak" placeholder="ضعف في التمييز بين اسم الفاعل وصيغة المبالغة..."></textarea>
+<label>الإجراءات العلاجية</label>
+<textarea id="psteps" placeholder="شرح مبسط، أمثلة متدرجة، أوراق عمل..."></textarea>
+<label>مدة التنفيذ</label>
+<input id="pduration" placeholder="أسبوعان">
+<button class="btn" onclick="makePlan()">إنشاء الخطة</button>
+<button class="btn secondary" onclick="printResult('planResult')">طباعة / حفظ PDF</button>
+<div id="planResult" class="result hidden"></div>
+</section>
 
-<div class="card">
-<h2>🎨 الأنشطة الصفية</h2>
-<p>أفكار وأنشطة لتنشيط التعلم.</p>
-<button onclick="openTool('activity')">ابدأ</button>
-</div>
-
-</div>
-
-<div id="workspace">
-<h2 id="toolTitle"></h2>
-<p id="toolDescription"></p>
-
-<input id="grade" placeholder="الصف الدراسي">
-
-<input id="topic" placeholder="اسم الدرس أو الموضوع">
-
-<textarea id="details" placeholder="اكتب التفاصيل أو المهارات المطلوبة"></textarea>
-
-<button onclick="generate()">إنشاء</button>
-<button onclick="goHome()">العودة للرئيسية</button>
-
-<div id="result" class="hidden"></div>
-</div>
-
-<footer>
-<p>أدوات المعلم العربي © 2026</p>
-</footer>
+<section id="forms" class="panel hidden">
+<h2>🧾 الربط بـ Google Forms</h2>
+<p>افتح Google Forms وأنشئ نموذجًا جديدًا، ثم انسخ محتوى الاختبار والصقه في النموذج.</p>
+<label>رابط Google Apps Script المنشور (اختياري)</label>
+<input id="scriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+<button class="btn" onclick="saveScript()">حفظ رابط الربط</button>
+<button class="btn blue" onclick="openForms()">فتح Google Forms</button>
+<button class="btn secondary" onclick="copyFormsText()">نسخ آخر اختبار</button>
+<div class="result">ملاحظة: الإنشاء التلقائي الكامل داخل حساب Google يحتاج إعداد Google Apps Script ونشره بصلاحيات مناسبة.</div>
+</section>
+</main>
+<footer>أدوات المعلم العربي © 2026</footer>
 
 <script>
-let currentTool = "";
-
-const tools = {
- lesson: {
-  title: "📝 إعداد الدروس",
-  description: "أدخل بيانات الدرس لإنشاء نموذج تحضير تعليمي."
- },
- quiz: {
-  title: "🎯 الاختبارات التفاعلية",
-  description: "أدخل موضوع الاختبار والصف والمهارات المطلوبة."
- },
- plan: {
-  title: "📊 الخطط العلاجية والإثرائية",
-  description: "أدخل المهارة والمستوى المستهدف لإعداد خطة."
- },
- activity: {
-  title: "🎨 الأنشطة الصفية",
-  description: "أدخل موضوع الدرس لإنشاء فكرة نشاط صفي."
- }
-};
-
-function openTool(name) {
- currentTool = name;
- document.getElementById("home").style.display = "none";
- document.getElementById("workspace").style.display = "block";
- document.getElementById("toolTitle").textContent = tools[name].title;
- document.getElementById("toolDescription").textContent = tools[name].description;
- document.getElementById("result").classList.add("hidden");
- document.getElementById("grade").value = "";
- document.getElementById("topic").value = "";
- document.getElementById("details").value = "";
- window.scrollTo(0,0);
+const tabs=[...document.querySelectorAll('nav button')];
+function showTab(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+window.scrollTo({top:0,behavior:'smooth'});
 }
-
-function generate() {
- const grade = document.getElementById("grade").value.trim();
- const topic = document.getElementById("topic").value.trim();
- const details = document.getElementById("details").value.trim();
-
- if (!grade || !topic) {
-  alert("فضلاً أدخل الصف الدراسي واسم الدرس.");
-  return;
- }
-
- let output = "";
-
- if (currentTool === "lesson") {
-  output = `تحضير درس: ${topic}
-
-الصف: ${grade}
-
-الأهداف التعليمية:
-1- أن يتعرف الطالب على مفهوم الدرس.
-2- أن يشرح المهارة المستهدفة.
-3- أن يطبق ما تعلمه في أمثلة جديدة.
-
-التمهيد:
-مناقشة الطلاب وطرح أسئلة تمهيدية.
-
-استراتيجيات التدريس:
-التعلم التعاوني والحوار والمناقشة.
-
-الأنشطة:
-تطبيقات فردية وجماعية.
-
-التقويم:
-أسئلة شفهية وتحريرية لقياس تحقق الأهداف.
-
-التفاصيل الإضافية:
-${details || "تحدد وفق طبيعة الدرس."}`;
- }
-
- if (currentTool === "quiz") {
-  output = `نموذج إعداد اختبار
-
+tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function val(id){return document.getElementById(id).value.trim();}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showResult(id,html){
+const el=document.getElementById(id);
+el.innerHTML=html;
+el.classList.remove('hidden');
+}
+function makeLesson(){
+const title=val('ltitle')||'درس غير محدد';
+const html=`<h2>نموذج تحضير درس</h2>
+<p><b>المادة:</b> ${esc(val('lsubject'))}　<b>الصف:</b> ${esc(val('lclass'))}　<b>الفصل:</b> ${esc(val('lterm'))}</p>
+<h3>عنوان الدرس: ${esc(title)}</h3>
+<h3>الأهداف التعليمية</h3><p>${esc(val('lgoals')).replace(/\n/g,'<br>')}</p>
+<h3>الاستراتيجيات والأنشطة</h3><p>${esc(val('lactivities')).replace(/\n/g,'<br>')}</p>
+<h3>التقويم والواجب</h3><p>${esc(val('lassess')).replace(/\n/g,'<br>')}</p>`;
+showResult('lessonResult',html);
+}
+function addQuestion(){
+const n=document.querySelectorAll('.question').length+1;
+const box=document.createElement('div');
+box.className='question';
+box.innerHTML=`<label>السؤال ${n}</label>
+<input class="qtext" placeholder="اكتب نص السؤال">
+<div class="grid">
+<input class="q1" placeholder="الخيار الأول">
+<input class="q2" placeholder="الخيار الثاني">
+<input class="q3" placeholder="الخيار الثالث">
+<input class="q4" placeholder="الخيار الرابع">
+</div>
+<label>الإجابة الصحيحة</label>
+<select class="qcorrect">
+<option value="1">الخيار الأول</option>
+<option value="2">الخيار الثاني</option>
+<option value="3">الخيار الثالث</option>
+<option value="4">الخيار الرابع</option>
+</select>
+<button type="button" class="btn secondary" onclick="this.parentElement.remove();renumber()">حذف السؤال</button>`;
+document.getElementById('questions').appendChild(box);
+}
+function renumber(){
+document.querySelectorAll('.question').forEach((q,i)=>q.querySelector('label').textContent='السؤال '+(i+1));
+}
+function getQuestions(){
+return [...document.querySelectorAll('.question')].map(q=>({
+text:q.querySelector('.qtext').value.trim(),
+opts:[1,2,3,4].map(i=>q.querySelector('.q'+i).value.trim()),
+correct:q.querySelector('.qcorrect').value
+})).filter(q=>q.text);
+}
+let lastExamText='';
+function makeExam(){
+const qs=getQuestions();
+if(!qs.length){alert('أضف سؤالًا واحدًا على الأقل.');return;}
+const topic=val('etopic')||'اختبار';
+let html=`<h2>اختبار مادة لغتي</h2>
+<p><b>الصف:</b> ${esc(val('eclass'))}　<b>الموضوع:</b> ${esc(topic)}　<b>الدرجة:</b> ${esc(val('emark'))}</p>
+<p>اسم الطالب: ....................................　التاريخ: ................</p>`;
+qs.forEach((q,i)=>{
+html+=`<div class="question"><b>${i+1}. ${esc(q.text)}</b><ol type="أ">${q.opts.filter(Boolean).map(o=>`<li>${esc(o)}</li>`).join('')}</ol></div>`;
+});
+showResult('examResult',html);
+lastExamText=`اختبار مادة لغتي
+الصف: ${val('eclass')}
 الموضوع: ${topic}
-الصف: ${grade}
+الدرجة: ${val('emark')}
 
-المهارات المستهدفة:
-${details || "تحدد وفق موضوع الدرس."}
-
-1- ما المقصود بـ ${topic}؟
-أ- ........
-ب- ........
-ج- ........
-
-2- اختر الإجابة الصحيحة المتعلقة بالدرس.
-
-3- ضع علامة صح أو خطأ أمام العبارة المناسبة.
-
-4- أكمل العبارة التالية.
-
-5- اشرح ما تعلمته من الدرس.
-
-ملاحظة: هذا نموذج أولي يحتاج إلى استكمال الأسئلة والإجابات وفق محتوى الدرس.`;
- }
-
- if (currentTool === "plan") {
-  output = `نموذج خطة علاجية وإثرائية
-
-الصف: ${grade}
-المهارة: ${topic}
-
-أولاً: تحديد مستوى الطلاب.
-ثانياً: تشخيص جوانب الضعف والقوة.
-ثالثاً: تحديد الأهداف العلاجية والإثرائية.
-
-الإجراءات:
-1- تقديم أنشطة متدرجة.
-2- التدريب على المهارة.
-3- تقديم تغذية راجعة.
-4- قياس مستوى التحسن.
-
-التفاصيل:
-${details || "تضاف حسب نتائج التشخيص."}
-
-التقويم الختامي:
-إجراء اختبار قصير لقياس التقدم.`;
- }
-
- if (currentTool === "activity") {
-  output = `نموذج نشاط صفي
-
-الصف: ${grade}
-موضوع النشاط: ${topic}
-
-اسم النشاط: تعلم واكتشف.
-
-طريقة التنفيذ:
-1- تقسيم الطلاب إلى مجموعات.
-2- عرض المهمة التعليمية.
-3- مناقشة الحلول.
-4- عرض النتائج.
-5- تقديم التغذية الراجعة.
-
-المهارات المستهدفة:
-${details || "الفهم والتفكير والتواصل."}
-
-التقويم:
-ملاحظة مشاركة الطلاب وقياس تحقق الهدف.`;
- }
-
- const result = document.getElementById("result");
- result.textContent = output;
- result.classList.remove("hidden");
+`+qs.map((q,i)=>`${i+1}. ${q.text}
+${q.opts.map((o,j)=>o?`${j+1}) ${o}`:'').filter(Boolean).join('\n')}
+الإجابة الصحيحة: الخيار ${q.correct}`).join('\n\n');
+localStorage.setItem('arabicLastExam',lastExamText);
 }
-
-function goHome() {
- document.getElementById("workspace").style.display = "none";
- document.getElementById("home").style.display = "block";
- window.scrollTo(0,0);
+function printResult(id){
+const el=document.getElementById(id);
+if(el.classList.contains('hidden')){alert('أنشئ المحتوى أولًا.');return;}
+const w=window.open('','_blank');
+if(!w){alert('اسمح بالنوافذ المنبثقة لهذا الموقع ثم أعد المحاولة.');return;}
+w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>طباعة</title>
+<style>body{font-family:Tahoma,Arial;padding:28px;line-height:1.8;color:#172b45}h2{color:#173b60}.question{border:1px solid #ddd;padding:12px;margin:12px 0}</style>
+</head><body>${el.innerHTML}</body></html>`);
+w.document.close();w.focus();setTimeout(()=>w.print(),400);
 }
+function makePlan(){
+const html=`<h2>الخطة العلاجية</h2>
+<p><b>الصف والمادة:</b> ${esc(val('pclass'))}</p>
+<p><b>المهارة:</b> ${esc(val('pskill'))}</p>
+<h3>جوانب الضعف</h3><p>${esc(val('pweak')).replace(/\n/g,'<br>')}</p>
+<h3>الإجراءات العلاجية</h3><p>${esc(val('psteps')).replace(/\n/g,'<br>')}</p>
+<p><b>مدة التنفيذ:</b> ${esc(val('pduration'))}</p>
+<h3>متابعة التحسن</h3><p>يُقاس التحسن من خلال تقويم قبلي وبعدي وملاحظة أداء الطلاب.</p>`;
+showResult('planResult',html);
+}
+function prepareForms(){makeExam();if(lastExamText)showTab('forms');}
+function openForms(){window.open('https://forms.google.com','_blank','noopener');}
+function copyFormsText(){
+const t=lastExamText||localStorage.getItem('arabicLastExam')||'';
+if(!t){alert('أنشئ اختبارًا أولًا.');return;}
+if(navigator.clipboard&&window.isSecureContext){
+navigator.clipboard.writeText(t).then(()=>alert('تم نسخ الاختبار. افتح Google Forms والصقه.')).catch(()=>fallbackCopy(t));
+}else fallbackCopy(t);
+}
+function fallbackCopy(t){
+const a=document.createElement('textarea');
+a.value=t;document.body.appendChild(a);a.select();
+document.execCommand('copy');a.remove();alert('تم نسخ الاختبار.');
+}
+function saveScript(){
+localStorage.setItem('arabicScriptUrl',val('scriptUrl'));
+alert('تم حفظ الرابط على هذا الجهاز.');
+}
+document.getElementById('scriptUrl').value=localStorage.getItem('arabicScriptUrl')||'';
+addQuestion();addQuestion();
 </script>
-
 </body>
 </html>
