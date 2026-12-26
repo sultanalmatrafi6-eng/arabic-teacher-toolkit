@@ -1,44 +1,98 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>أدوات المعلم العربي</title>
+
 <style>
+* { box-sizing: border-box; }
+
 body {
   font-family: Arial, sans-serif;
   background: #f1f5f9;
   margin: 0;
-  padding: 25px;
+  padding: 20px;
   text-align: center;
+  color: #172b45;
 }
+
 header {
   background: #17365d;
   color: white;
-  padding: 25px;
-  border-radius: 15px;
+  padding: 30px 15px;
+  border-radius: 18px;
 }
+
+header h1 { font-size: 30px; }
+
 .container {
-  max-width: 650px;
+  max-width: 700px;
   margin: 25px auto;
 }
+
 .card {
   background: white;
-  padding: 22px;
-  margin: 15px 0;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px #ddd;
+  padding: 25px;
+  margin: 18px 0;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #ddd;
 }
+
 button {
   background: #176b55;
   color: white;
-  border: 0;
-  padding: 12px 22px;
-  border-radius: 8px;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 9px;
   font-size: 17px;
+  cursor: pointer;
+  margin: 8px;
+}
+
+button:hover { background: #10513f; }
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  text-align: right;
+}
+
+textarea { min-height: 100px; }
+
+#workspace {
+  display: none;
+  background: white;
+  padding: 25px;
+  margin: 25px auto;
+  border-radius: 15px;
+  max-width: 700px;
+}
+
+#result {
+  background: #f1f5f9;
+  padding: 18px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  text-align: right;
+  line-height: 1.9;
+  margin-top: 20px;
+}
+
+.hidden { display: none; }
+
+footer {
+  padding: 25px;
+  color: #666;
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -46,32 +100,208 @@ button {
 <p>منصة ذكية لمعلمي اللغة العربية</p>
 </header>
 
-<div class="container">
+<div class="container" id="home">
 
 <div class="card">
 <h2>📝 إعداد الدروس</h2>
 <p>أدوات مساعدة في تخطيط الدروس التعليمية.</p>
-<button>ابدأ</button>
+<button onclick="openTool('lesson')">ابدأ</button>
 </div>
 
 <div class="card">
 <h2>🎯 الاختبارات التفاعلية</h2>
 <p>إعداد أسئلة واختبارات متنوعة.</p>
-<button>ابدأ</button>
+<button onclick="openTool('quiz')">ابدأ</button>
 </div>
 
 <div class="card">
 <h2>📊 الخطط العلاجية والإثرائية</h2>
 <p>إعداد خطط تناسب مستويات الطلاب.</p>
-<button>ابدأ</button>
+<button onclick="openTool('plan')">ابدأ</button>
 </div>
 
 <div class="card">
 <h2>🎨 الأنشطة الصفية</h2>
 <p>أفكار وأنشطة لتنشيط التعلم.</p>
-<button>ابدأ</button>
+<button onclick="openTool('activity')">ابدأ</button>
 </div>
 
 </div>
+
+<div id="workspace">
+<h2 id="toolTitle"></h2>
+<p id="toolDescription"></p>
+
+<input id="grade" placeholder="الصف الدراسي">
+
+<input id="topic" placeholder="اسم الدرس أو الموضوع">
+
+<textarea id="details" placeholder="اكتب التفاصيل أو المهارات المطلوبة"></textarea>
+
+<button onclick="generate()">إنشاء</button>
+<button onclick="goHome()">العودة للرئيسية</button>
+
+<div id="result" class="hidden"></div>
+</div>
+
+<footer>
+<p>أدوات المعلم العربي © 2026</p>
+</footer>
+
+<script>
+let currentTool = "";
+
+const tools = {
+ lesson: {
+  title: "📝 إعداد الدروس",
+  description: "أدخل بيانات الدرس لإنشاء نموذج تحضير تعليمي."
+ },
+ quiz: {
+  title: "🎯 الاختبارات التفاعلية",
+  description: "أدخل موضوع الاختبار والصف والمهارات المطلوبة."
+ },
+ plan: {
+  title: "📊 الخطط العلاجية والإثرائية",
+  description: "أدخل المهارة والمستوى المستهدف لإعداد خطة."
+ },
+ activity: {
+  title: "🎨 الأنشطة الصفية",
+  description: "أدخل موضوع الدرس لإنشاء فكرة نشاط صفي."
+ }
+};
+
+function openTool(name) {
+ currentTool = name;
+ document.getElementById("home").style.display = "none";
+ document.getElementById("workspace").style.display = "block";
+ document.getElementById("toolTitle").textContent = tools[name].title;
+ document.getElementById("toolDescription").textContent = tools[name].description;
+ document.getElementById("result").classList.add("hidden");
+ document.getElementById("grade").value = "";
+ document.getElementById("topic").value = "";
+ document.getElementById("details").value = "";
+ window.scrollTo(0,0);
+}
+
+function generate() {
+ const grade = document.getElementById("grade").value.trim();
+ const topic = document.getElementById("topic").value.trim();
+ const details = document.getElementById("details").value.trim();
+
+ if (!grade || !topic) {
+  alert("فضلاً أدخل الصف الدراسي واسم الدرس.");
+  return;
+ }
+
+ let output = "";
+
+ if (currentTool === "lesson") {
+  output = `تحضير درس: ${topic}
+
+الصف: ${grade}
+
+الأهداف التعليمية:
+1- أن يتعرف الطالب على مفهوم الدرس.
+2- أن يشرح المهارة المستهدفة.
+3- أن يطبق ما تعلمه في أمثلة جديدة.
+
+التمهيد:
+مناقشة الطلاب وطرح أسئلة تمهيدية.
+
+استراتيجيات التدريس:
+التعلم التعاوني والحوار والمناقشة.
+
+الأنشطة:
+تطبيقات فردية وجماعية.
+
+التقويم:
+أسئلة شفهية وتحريرية لقياس تحقق الأهداف.
+
+التفاصيل الإضافية:
+${details || "تحدد وفق طبيعة الدرس."}`;
+ }
+
+ if (currentTool === "quiz") {
+  output = `نموذج إعداد اختبار
+
+الموضوع: ${topic}
+الصف: ${grade}
+
+المهارات المستهدفة:
+${details || "تحدد وفق موضوع الدرس."}
+
+1- ما المقصود بـ ${topic}؟
+أ- ........
+ب- ........
+ج- ........
+
+2- اختر الإجابة الصحيحة المتعلقة بالدرس.
+
+3- ضع علامة صح أو خطأ أمام العبارة المناسبة.
+
+4- أكمل العبارة التالية.
+
+5- اشرح ما تعلمته من الدرس.
+
+ملاحظة: هذا نموذج أولي يحتاج إلى استكمال الأسئلة والإجابات وفق محتوى الدرس.`;
+ }
+
+ if (currentTool === "plan") {
+  output = `نموذج خطة علاجية وإثرائية
+
+الصف: ${grade}
+المهارة: ${topic}
+
+أولاً: تحديد مستوى الطلاب.
+ثانياً: تشخيص جوانب الضعف والقوة.
+ثالثاً: تحديد الأهداف العلاجية والإثرائية.
+
+الإجراءات:
+1- تقديم أنشطة متدرجة.
+2- التدريب على المهارة.
+3- تقديم تغذية راجعة.
+4- قياس مستوى التحسن.
+
+التفاصيل:
+${details || "تضاف حسب نتائج التشخيص."}
+
+التقويم الختامي:
+إجراء اختبار قصير لقياس التقدم.`;
+ }
+
+ if (currentTool === "activity") {
+  output = `نموذج نشاط صفي
+
+الصف: ${grade}
+موضوع النشاط: ${topic}
+
+اسم النشاط: تعلم واكتشف.
+
+طريقة التنفيذ:
+1- تقسيم الطلاب إلى مجموعات.
+2- عرض المهمة التعليمية.
+3- مناقشة الحلول.
+4- عرض النتائج.
+5- تقديم التغذية الراجعة.
+
+المهارات المستهدفة:
+${details || "الفهم والتفكير والتواصل."}
+
+التقويم:
+ملاحظة مشاركة الطلاب وقياس تحقق الهدف.`;
+ }
+
+ const result = document.getElementById("result");
+ result.textContent = output;
+ result.classList.remove("hidden");
+}
+
+function goHome() {
+ document.getElementById("workspace").style.display = "none";
+ document.getElementById("home").style.display = "block";
+ window.scrollTo(0,0);
+}
+</script>
+
 </body>
 </html>
